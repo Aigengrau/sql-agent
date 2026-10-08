@@ -1,0 +1,37 @@
+{
+  "name": "sql-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A read-only LLM agent over a relational database. The model composes a validated query specification; it never writes SQL.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d --wait",
+    "db:seed": "docker compose exec -T db psql -U postgres -d sqlagent -f /fixtures/schema.sql && docker compose exec -T db psql -U postgres -d sqlagent -f /fixtures/seed.sql",
+    "db:down": "docker compose down -v",
+    "ask": "tsx src/index.ts",
+    "evals": "tsx src/evals.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.70.0",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true
+  }
+}
